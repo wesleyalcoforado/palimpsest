@@ -1,0 +1,86 @@
+name: Neural pack
+
+# Builds the neural pack (torch, einops, vit-pytorch) for macOS and Windows and publishes it as a release
+# that the app downloads on demand. Run it by hand when the pack changes (a new torch), then paste the
+# printed "pack" block into weights.json and push to main: the app reads the addresses and sha256 from there.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release that holds the pack zips (created, or its files replaced)"
+        default: "neural-pack-1"
+        required: true
+
+jobs:
+  pack:
+    name: Pack (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+
+      - run: uv sync
+
+      # Build from scratch: a cached pack would make the zip differ from the one the catalog's sha256 describes.
+      - name: Build the pack (macOS)
+        if: runner.os == 'macOS'
+        env:
+          PACK_ONLY: "1"
+        run: packaging/build_macos.sh
+
+      - name: Build the pack (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          PACK_ONLY: "1"
+        run: packaging/build_windows.ps1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pack-${{ runner.os }}
+          path: dist/neural-pack-*.zip
+          if-no-files-found: error
+
+  publish:
+    name: Publish the pack
+    needs: pack
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: packs
+          merge-multiple: true
+
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${{ inputs.tag }}" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "${{ inputs.tag }}" packs/*.zip --clobber --repo "${{ github.repository }}"
+          else
+            gh release create "${{ inputs.tag }}" packs/*.zip --repo "${{ github.repository }}" \
+              --title "Neural pack (${{ inputs.tag }})" --latest=false \
+              --notes "Downloaded by the app on demand; not meant to be installed by hand."
+          fi
+
+      - name: Print the block to paste into weights.json
+        run: |
+          base="https://github.com/${{ github.repository }}/releases/download/${{ inputs.tag }}"
+          mac=$(sha256sum packs/neural-pack-macos.zip | cut -d' ' -f1);   macsize=$(stat -c %s packs/neural-pack-macos.zip)
+          win=$(sha256sum packs/neural-pack-windows.zip | cut -d' ' -f1); winsize=$(stat -c %s packs/neural-pack-windows.zip)
+          {
+            echo '### Paste into the "pack" key of weights.json'
+            echo '```json'
+            echo '"pack": {'
+            echo "  \"macos-arm64\": {\"url\": \"$base/neural-pack-macos.zip\", \"sha256\": \"$mac\", \"size\": $macsize},"
+            echo "  \"windows-x64\": {\"url\": \"$base/neural-pack-windows.zip\", \"sha256\": \"$win\", \"size\": $winsize}"
+            echo '}'
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"

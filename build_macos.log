@@ -1,0 +1,188 @@
+231 stdlib modules -> build/hidden_imports.txt
+33 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+33 INFO: Python: 3.10.18
+88 INFO: Platform: macOS-27.2.1-arm64-arm-64bit
+88 INFO: Python environment: /Users/wesley_alcoforado/code/palimpsest/.venv
+107 INFO: Module search paths (PYTHONPATH):
+['/Users/wesley_alcoforado/code/palimpsest',
+ '/Users/wesley_alcoforado/.local/share/uv/python/cpython-3.10.18-macos-aarch64-none/lib/python310.zip',
+ '/Users/wesley_alcoforado/.local/share/uv/python/cpython-3.10.18-macos-aarch64-none/lib/python3.10',
+ '/Users/wesley_alcoforado/.local/share/uv/python/cpython-3.10.18-macos-aarch64-none/lib/python3.10/lib-dynload',
+ '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages',
+ '/Users/wesley_alcoforado/code/palimpsest/src',
+ '/Users/wesley_alcoforado/code/palimpsest/packaging',
+ '/Users/wesley_alcoforado/code/palimpsest/src']
+254 INFO: Appending 'datas' from .spec
+254 INFO: checking Analysis
+264 INFO: Building because excludes changed
+264 INFO: Looking for Python shared library...
+266 INFO: Using Python shared library: /Users/wesley_alcoforado/.local/share/uv/python/cpython-3.10.18-macos-aarch64-none/lib/libpython3.10.dylib
+266 INFO: Running Analysis Analysis-00.toc
+266 INFO: Target bytecode optimization level: 0
+266 INFO: Initializing module dependency graph...
+267 INFO: Initializing module graph hook caches...
+272 INFO: Analyzing modules for base_library.zip ...
+493 INFO: Processing standard module hook 'hook-heapq.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+521 INFO: Processing standard module hook 'hook-encodings.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+924 INFO: Processing standard module hook 'hook-math.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+972 INFO: Processing standard module hook 'hook-pickle.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+1435 INFO: Caching module dependency graph...
+1454 INFO: Analyzing /Users/wesley_alcoforado/code/palimpsest/packaging/entry.py
+1464 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+1518 INFO: Processing standard module hook 'hook-xml.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+1596 INFO: Processing standard module hook 'hook-_ctypes.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+1605 INFO: Processing standard module hook 'hook-numpy.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+1800 INFO: Processing standard module hook 'hook-difflib.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+1974 INFO: Processing standard module hook 'hook-platform.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+1990 INFO: Processing standard module hook 'hook-sysconfig.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+1994 INFO: Processing standard module hook 'hook-_osx_support.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+2140 INFO: Processing standard module hook 'hook-webbrowser.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+2538 INFO: Processing pre-safe-import-module hook 'hook-platformdirs.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+2539 INFO: SetuptoolsInfo: initializing cached setuptools info...
+2735 INFO: Processing standard module hook 'hook-platformdirs.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+2763 INFO: Processing standard module hook 'hook-cv2.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+3022 INFO: Processing standard module hook 'hook-skimage.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+3064 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+3098 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+3177 INFO: Processing standard module hook 'hook-pytest.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+3256 INFO: Processing standard module hook 'hook-pygments.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+3713 INFO: Processing standard module hook 'hook-py.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+3866 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+4159 INFO: Processing standard module hook 'hook-skimage.filters.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+4642 INFO: Processing standard module hook 'hook-PySide6.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+4759 INFO: Processing standard module hook 'hook-shiboken6.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+4822 INFO: Processing standard module hook 'hook-PySide6.QtNetwork.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+5258 INFO: Processing standard module hook 'hook-PySide6.QtCore.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+5602 INFO: Processing standard module hook 'hook-PySide6.QtWidgets.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+5985 INFO: Processing standard module hook 'hook-PySide6.QtGui.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+6231 INFO: Processing standard module hook 'hook-PIL.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+6262 INFO: Processing standard module hook 'hook-PIL.Image.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+6385 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+6441 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+6529 INFO: Processing standard module hook 'hook-pypdfium2.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+6537 INFO: Processing standard module hook 'hook-pypdfium2_raw.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+6633 INFO: Analyzing hidden import 'cProfile'
+6648 INFO: Analyzing hidden import 'cmath'
+6648 INFO: Analyzing hidden import 'html.parser'
+6655 INFO: Analyzing hidden import 'modulefinder'
+6663 INFO: Analyzing hidden import 'pickletools'
+6672 INFO: Analyzing hidden import 'pyexpat.errors'
+6672 ERROR: Hidden import 'pyexpat.errors' not found
+6672 INFO: Analyzing hidden import 'pyexpat.model'
+6672 ERROR: Hidden import 'pyexpat.model' not found
+6673 INFO: Analyzing hidden import 'site'
+6680 INFO: Analyzing hidden import 'timeit'
+6683 INFO: Analyzing hidden import 'typing.io'
+6683 ERROR: Hidden import 'typing.io' not found
+6683 INFO: Analyzing hidden import 'typing.re'
+6683 ERROR: Hidden import 'typing.re' not found
+6683 INFO: Analyzing hidden import 'unittest.mock'
+6706 INFO: Processing module hooks (post-graph stage)...
+6708 INFO: Processing standard module hook 'hook-scipy.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+6751 INFO: Processing standard module hook 'hook-scipy.special._ufuncs.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+6925 INFO: Processing standard module hook 'hook-scipy.linalg.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+7049 INFO: Processing standard module hook 'hook-scipy.spatial._ckdtree.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+7458 INFO: Processing standard module hook 'hook-scipy.sparse.csgraph.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+7589 INFO: Processing standard module hook 'hook-scipy.spatial.transform.rotation.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+7949 INFO: Processing standard module hook 'hook-scipy.stats._stats.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+8475 INFO: Processing standard module hook 'hook-scipy.special._ellip_harm_2.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+8514 INFO: Processing standard module hook 'hook-skimage.exposure.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+8757 INFO: Processing standard module hook 'hook-skimage.morphology.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+8859 INFO: Processing standard module hook 'hook-skimage.draw.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+9090 INFO: Processing standard module hook 'hook-skimage.measure.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+9490 INFO: Processing standard module hook 'hook-skimage.transform.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+9719 INFO: Processing standard module hook 'hook-skimage.restoration.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+9962 INFO: Processing standard module hook 'hook-skimage.data.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+10197 INFO: Processing standard module hook 'hook-skimage.io.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+11509 INFO: Processing standard module hook 'hook-skimage.color.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+11755 INFO: Processing standard module hook 'hook-skimage.feature.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+12140 INFO: Processing standard module hook 'hook-skimage.metrics.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+12450 WARNING: Hidden import "scipy.special._cdflib" not found!
+12563 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+12621 INFO: Processing standard module hook 'hook-PySide6.QtDBus.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+13490 INFO: Processing standard module hook 'hook-imageio.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+13964 INFO: Processing pre-safe-import-module hook 'hook-backports.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+13965 INFO: Setuptools: 'backports' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.backports'!
+13967 INFO: Processing standard module hook 'hook-setuptools.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+13972 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+13972 INFO: Processing pre-find-module-path hook 'hook-distutils.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks/pre_find_module_path'
+14085 INFO: Processing standard module hook 'hook-distutils.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+14092 INFO: Processing standard module hook 'hook-distutils.util.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+14150 INFO: Processing pre-safe-import-module hook 'hook-jaraco.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+14150 INFO: Setuptools: 'jaraco' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco'!
+14154 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+14154 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+14185 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+14185 INFO: Setuptools: 'more_itertools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.more_itertools'!
+14573 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+14573 INFO: Setuptools: 'wheel' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.wheel'!
+14837 INFO: Performing binary vs. data reclassification (164 entries)
+14909 INFO: Looking for ctypes DLLs
+14912 WARNING: Library ole32 required via ctypes not found
+14913 WARNING: Library shell32 required via ctypes not found
+14941 INFO: Analyzing run-time hooks ...
+14944 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks/rthooks'
+14946 INFO: Including run-time hook 'pyi_rth_inspect.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks/rthooks'
+14947 INFO: Including run-time hook 'pyi_rth_pyside6.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks/rthooks'
+14947 INFO: Processing pre-find-module-path hook 'hook-_pyi_rth_utils.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks/pre_find_module_path'
+14948 INFO: Processing standard module hook 'hook-_pyi_rth_utils.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks'
+14949 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/hooks/rthooks'
+14962 INFO: Creating base_library.zip...
+14971 INFO: Looking for dynamic libraries
+15461 INFO: Warnings written to /Users/wesley_alcoforado/code/palimpsest/build/pyi/palimpsest/warn-palimpsest.txt
+15507 INFO: Graph cross-reference written to /Users/wesley_alcoforado/code/palimpsest/build/pyi/palimpsest/xref-palimpsest.html
+15681 WARNING: Found one or more binaries with invalid or incompatible macOS SDK version:
+15681 WARNING:  * '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/scipy/stats/_mvn.cpython-310-darwin.so', collected as 'scipy/stats/_mvn.cpython-310-darwin.so'; version: (0, 0, 0)
+15681 WARNING:  * '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/scipy/optimize/_slsqp.cpython-310-darwin.so', collected as 'scipy/optimize/_slsqp.cpython-310-darwin.so'; version: (0, 0, 0)
+15681 WARNING:  * '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/scipy/optimize/_cobyla.cpython-310-darwin.so', collected as 'scipy/optimize/_cobyla.cpython-310-darwin.so'; version: (0, 0, 0)
+15681 WARNING:  * '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/scipy/integrate/_lsoda.cpython-310-darwin.so', collected as 'scipy/integrate/_lsoda.cpython-310-darwin.so'; version: (0, 0, 0)
+15681 WARNING:  * '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/scipy/integrate/_dop.cpython-310-darwin.so', collected as 'scipy/integrate/_dop.cpython-310-darwin.so'; version: (0, 0, 0)
+15681 WARNING:  * '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/scipy/integrate/_vode.cpython-310-darwin.so', collected as 'scipy/integrate/_vode.cpython-310-darwin.so'; version: (0, 0, 0)
+15681 WARNING:  * '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/scipy/integrate/_odepack.cpython-310-darwin.so', collected as 'scipy/integrate/_odepack.cpython-310-darwin.so'; version: (0, 0, 0)
+15681 WARNING:  * '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/scipy/sparse/linalg/_propack/_zpropack.cpython-310-darwin.so', collected as 'scipy/sparse/linalg/_propack/_zpropack.cpython-310-darwin.so'; version: (0, 0, 0)
+15681 WARNING:  * '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/scipy/sparse/linalg/_propack/_cpropack.cpython-310-darwin.so', collected as 'scipy/sparse/linalg/_propack/_cpropack.cpython-310-darwin.so'; version: (0, 0, 0)
+15681 WARNING:  * '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/scipy/sparse/linalg/_propack/_dpropack.cpython-310-darwin.so', collected as 'scipy/sparse/linalg/_propack/_dpropack.cpython-310-darwin.so'; version: (0, 0, 0)
+15681 WARNING:  * '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/scipy/sparse/linalg/_propack/_spropack.cpython-310-darwin.so', collected as 'scipy/sparse/linalg/_propack/_spropack.cpython-310-darwin.so'; version: (0, 0, 0)
+15681 WARNING:  * '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/scipy/sparse/linalg/_eigen/arpack/_arpack.cpython-310-darwin.so', collected as 'scipy/sparse/linalg/_eigen/arpack/_arpack.cpython-310-darwin.so'; version: (0, 0, 0)
+15681 WARNING:  * '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/scipy/interpolate/_dfitpack.cpython-310-darwin.so', collected as 'scipy/interpolate/_dfitpack.cpython-310-darwin.so'; version: (0, 0, 0)
+15681 WARNING:  * '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/scipy/interpolate/_fitpack.cpython-310-darwin.so', collected as 'scipy/interpolate/_fitpack.cpython-310-darwin.so'; version: (0, 0, 0)
+15681 WARNING:  * '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/scipy/.dylibs/libgfortran.5.dylib', collected as 'scipy/.dylibs/libgfortran.5.dylib'; version: (0, 0, 0)
+15681 WARNING:  * '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/scipy/.dylibs/libquadmath.0.dylib', collected as 'scipy/.dylibs/libquadmath.0.dylib'; version: (0, 0, 0)
+15681 WARNING:  * '/Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/scipy/.dylibs/libgcc_s.1.1.dylib', collected as 'scipy/.dylibs/libgcc_s.1.1.dylib'; version: (0, 0, 0)
+15681 WARNING: These binaries will likely cause issues with code-signing and hardened runtime!
+15708 INFO: checking PYZ
+15715 INFO: Building because toc changed
+15715 INFO: Building PYZ (ZlibArchive) /Users/wesley_alcoforado/code/palimpsest/build/pyi/palimpsest/PYZ-00.pyz
+16335 INFO: Building PYZ (ZlibArchive) /Users/wesley_alcoforado/code/palimpsest/build/pyi/palimpsest/PYZ-00.pyz completed successfully.
+16350 INFO: EXE target arch: arm64
+16350 INFO: Code signing identity: None
+16351 INFO: checking PKG
+16351 INFO: Building because /Users/wesley_alcoforado/code/palimpsest/build/pyi/palimpsest/PYZ-00.pyz changed
+16351 INFO: Building PKG (CArchive) Palimpsest.pkg
+16369 INFO: Building PKG (CArchive) Palimpsest.pkg completed successfully.
+16370 INFO: Bootloader /Users/wesley_alcoforado/code/palimpsest/.venv/lib/python3.10/site-packages/PyInstaller/bootloader/Darwin-64bit/runw
+16370 INFO: checking EXE
+16370 INFO: Rebuilding EXE-00.toc because pkg is more recent
+16370 INFO: Building EXE from EXE-00.toc
+16370 INFO: Copying bootloader EXE to /Users/wesley_alcoforado/code/palimpsest/build/pyi/palimpsest/Palimpsest
+16371 INFO: Converting EXE to target arch (arm64)
+16429 INFO: Removing signature(s) from EXE
+16467 INFO: Modifying Mach-O image UUID(s) in EXE
+16473 INFO: Appending PKG archive to EXE
+16483 INFO: Fixing EXE headers for code signing
+16486 INFO: Rewriting the executable's macOS SDK version (26.2.0) to match the SDK version of the Python library (14.2.0) in order to avoid inconsistent behavior and potential UI issues in the frozen application.
+16487 INFO: Re-signing the EXE
+16531 INFO: Building EXE from EXE-00.toc completed successfully.
+16534 INFO: checking COLLECT
+16536 INFO: Removing dir /Users/wesley_alcoforado/code/palimpsest/dist/Palimpsest
+16583 INFO: Building COLLECT COLLECT-00.toc
+17672 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+17679 INFO: checking BUNDLE
+17681 INFO: Removing dir /Users/wesley_alcoforado/code/palimpsest/dist/Palimpsest.app
+17743 INFO: Building BUNDLE BUNDLE-00.toc
+18690 INFO: Signing the BUNDLE...
+19047 INFO: Building BUNDLE BUNDLE-00.toc completed successfully.
+19053 INFO: Build complete! The results are available in: /Users/wesley_alcoforado/code/palimpsest/dist
+34c6e57ee654abf72fbfebb9229b8a77606858e059895487a42d8cde7c26d768  dist/neural-pack-macos.zip
+579ae1cc327a17340c4b04dcd72b534a9bc0e3a5a2efd33739c4832f9cc96ffd  dist/Palimpsest-macos.zip
+Unsigned build: macOS will ask the user to allow it (see README).
