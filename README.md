@@ -36,12 +36,12 @@ Windows: `%LOCALAPPDATA%\Palimpsest\neural_pack`).
 
 The DocEnTr weights are CC BY-NC 4.0 (Souibgui, Biswas et al., ICPR 2022,
 <https://github.com/dali92002/DocEnTR>): non-commercial use only, with credit. The app credits the authors
-in the weights dialog and in *About*. **Hosting the weights from this project's releases still needs the
-authors' confirmation.** The app does not ask the user for an address: it reads `weights.json` from this
-repository (branch `main`) to learn where the weights are hosted. Until the `url` fields there are filled
-in, the dialog says the weights are not available for download yet and users can import the files by hand.
-The weights' sha256 is pinned inside the app; the pack's sha256 comes from the same `weights.json` (the pack is built by the
-*Neural pack* workflow, which prints the block to paste there).
+in the weights dialog and in *About*. The project does not re-host the weights: the app downloads the file from the
+link the DocEnTr authors publish themselves (Google Drive; H-DIBCO 2018, DocEnTr-Base, 8x8 patches). The app does not ask
+the user for an address: it reads `weights.json` from this repository (branch `main`) to learn where to download from, so
+the address can change without a new release. The weights' sha256 is pinned inside the app, so a wrong or tampered download
+is rejected; the pack's sha256 comes from the same `weights.json` (the pack is built by the *Neural pack* workflow, which
+prints the block to paste there). If the link ever stops working (Drive quotas), users can import the file by hand.
 
 ## Run from source
 
