@@ -7,14 +7,14 @@
   },
   "pack": {
     "macos-arm64": {
-      "url": "",
-      "sha256": "",
-      "size": 0
+      "url": "https://github.com/wesleyalcoforado/palimpsest/releases/download/neural-pack-1/neural-pack-macos.zip",
+      "sha256": "1e6e7949ceae7c5b990536b3f9325b7c0c873f47712cde705ec956acc859b82e",
+      "size": 159184664
     },
     "windows-x64": {
-      "url": "",
-      "sha256": "",
-      "size": 0
+      "url": "https://github.com/wesleyalcoforado/palimpsest/releases/download/neural-pack-1/neural-pack-windows.zip",
+      "sha256": "43c8b918e078802f7977f14627abfcf31eacbc7bf4a99e0f35c4cf92b9311b78",
+      "size": 161732656
     }
   }
 }
