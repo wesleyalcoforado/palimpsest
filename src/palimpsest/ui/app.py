@@ -29,6 +29,7 @@ def main(argv=None) -> int:
     win = MainWindow(session)
     win.resize(1280, 840)
     win.show()
+    win.start_auto_update_check()
     if len(argv) > 1:
         win.open_path(argv[1])
     code = app.exec()

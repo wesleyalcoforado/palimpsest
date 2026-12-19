@@ -39,7 +39,7 @@ def test_translations_keep_their_placeholders():
 
 
 def test_no_entry_is_left_untranslated_by_accident():
-    same = [k for k, v in PT.items() if k == v and k not in {"Sauvola", "Otsu", "PDF", "100%", "Original", "Palimpsest", "auto", "DocEnTr (neural)", "Neural"}]
+    same = [k for k, v in PT.items() if k == v and k not in {"Sauvola", "Otsu", "PDF", "100%", "Original", "Palimpsest", "auto", "DocEnTr (neural)", "Neural", "OK"}]
     assert not same, same
 
 

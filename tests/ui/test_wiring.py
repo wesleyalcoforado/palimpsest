@@ -252,7 +252,7 @@ def test_recent_menu_keeps_the_last_five_existing_items(qtbot, win, tmp_path):
 
 
 def test_help_menu_layout(qtbot, win):
-    assert _entries(_menu(win, "Help")) == ["Palimpsest Help", "-", "Neural weights…", "Licenses and credits…", "About Palimpsest"]
+    assert _entries(_menu(win, "Help")) == ["Palimpsest Help", "-", "Neural weights…", "Check for updates…", "Licenses and credits…", "About Palimpsest"]
 
 
 def test_help_screen_lists_every_menu_shortcut(qtbot, win):
@@ -271,3 +271,68 @@ def test_licenses_action_opens_the_licenses_screen(qtbot, win):
     win.about_action.trigger()
     win.about_dialog.licenses_button.click()
     assert win.licenses_dialog.isVisible()
+
+
+def _stub_check(monkeypatch, body):
+    from palimpsest.core import update
+    calls = []
+    monkeypatch.setattr(update, "fetch", lambda url, ver: calls.append(url) or body)
+    return calls
+
+
+def test_manual_update_check_shows_the_new_version_and_records_the_time(qtbot, win, monkeypatch):
+    from palimpsest.ui import prefs
+    prefs.set("update_last_check", "")
+    _stub_check(monkeypatch, '{"tag_name": "v9.0.0", "html_url": "https://github.com/o/r/releases/tag/v9.0.0"}')
+    win.update_action.trigger()
+    qtbot.waitUntil(lambda: win.update_dialog is not None and win.update_dialog.isVisible(), timeout=5000)
+    assert win.update_dialog.download_button is not None and "9.0.0" in win.update_dialog.detail.text()
+    assert prefs.get("update_last_check")
+    win.update_dialog.skip_button.click()
+    assert prefs.get("update_skipped") == "9.0.0"
+
+
+def test_manual_check_says_when_up_to_date_and_when_it_fails(qtbot, win, monkeypatch):
+    import palimpsest
+    _stub_check(monkeypatch, '{"tag_name": "v%s", "html_url": "https://github.com/o/r/x"}' % palimpsest.__version__)
+    win.update_action.trigger()
+    qtbot.waitUntil(lambda: win.update_dialog is not None and win.update_dialog.isVisible(), timeout=5000)
+    assert win.update_dialog.ok_button is not None and win.update_dialog.download_button is None
+    win.update_dialog.close()
+    _stub_check(monkeypatch, None)
+    win.update_dialog = None
+    win.update_action.trigger()
+    qtbot.waitUntil(lambda: win.update_dialog is not None and win.update_dialog.isVisible(), timeout=5000)
+    assert win.update_dialog.ok_button is not None
+
+
+def test_automatic_check_is_silent_unless_there_is_news_and_respects_the_switches(qtbot, win, monkeypatch):
+    import time
+    from palimpsest.ui import prefs
+    calls = _stub_check(monkeypatch, None)                       # offline
+    prefs.set("update_auto", False)
+    win.start_auto_update_check()
+    qtbot.wait(300)
+    assert calls == []                                           # switched off
+    prefs.set("update_auto", True)
+    prefs.set("update_last_check", int(time.time()))
+    win.start_auto_update_check()
+    qtbot.wait(300)
+    assert calls == []                                           # checked less than a day ago
+    prefs.set("update_last_check", "")
+    win.start_auto_update_check()
+    qtbot.waitUntil(lambda: len(calls) == 1, timeout=5000)
+    qtbot.wait(200)
+    assert win.update_dialog is None                             # failed automatic check: no window
+    assert prefs.get("update_last_check") == ""                  # and it is retried next start
+    prefs.set("update_auto", True)
+
+
+def test_preferences_has_the_update_switch(qtbot, win):
+    from palimpsest.ui import prefs
+    win.open_preferences()
+    box = win.preferences_dialog.update_check
+    box.setChecked(False)
+    assert prefs.get_bool("update_auto", True) is False
+    box.setChecked(True)
+    assert prefs.get_bool("update_auto", False) is True

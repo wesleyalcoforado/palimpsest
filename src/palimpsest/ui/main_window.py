@@ -5,11 +5,17 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QAction, QActionGroup, QKeySequence
 from PySide6.QtWidgets import QFileDialog, QMainWindow, QStackedWidget
 
+import time
+
+from palimpsest import __version__
+from palimpsest.core import update
+
 from . import i18n, prefs, recent, workers
 from .i18n import tr, tr_error
 from .about import AboutDialog
 from .help_dialog import HelpDialog
 from .licenses_dialog import LicensesDialog
+from .update_dialog import UpdateDialog
 from .batch_dialog import BatchDialog
 from palimpsest.core.sources import IMAGE_EXT
 from .editor import EditorView
@@ -34,7 +40,7 @@ class MainWindow(QMainWindow):
         self.successor: "MainWindow | None" = None
         self.pair_dialog = self.weights_dialog = self.export_dialog = None
         self.batch_dialog = self.about_dialog = self.preferences_dialog = None
-        self.help_dialog = self.licenses_dialog = None
+        self.help_dialog = self.licenses_dialog = self.update_dialog = None
 
         self.library.open_page.connect(self.show_editor)
         self.library.open_folder_requested.connect(self._choose_folder)
@@ -115,6 +121,9 @@ class MainWindow(QMainWindow):
         help_menu.addAction(self.help_action)
         help_menu.addSeparator()
         help_menu.addAction(act(tr("Neural weights…"), self.open_weights))
+        self.update_action = act(tr("Check for updates…"), lambda: self.check_for_updates(manual=True))
+        self.update_action.setMenuRole(QAction.NoRole)
+        help_menu.addAction(self.update_action)
         self.licenses_action = act(tr("Licenses and credits…"), self._open_licenses)
         self.licenses_action.setMenuRole(QAction.NoRole)
         help_menu.addAction(self.licenses_action)
@@ -211,7 +220,7 @@ class MainWindow(QMainWindow):
         if page_id:
             new.show_editor(page_id)
         for d in (self.pair_dialog, self.weights_dialog, self.export_dialog, self.batch_dialog, self.about_dialog, self.preferences_dialog,
-                  self.help_dialog, self.licenses_dialog):
+                  self.help_dialog, self.licenses_dialog, self.update_dialog):
             if d is not None:
                 d.close()
         new.show()
@@ -265,6 +274,34 @@ class MainWindow(QMainWindow):
         dlg = AboutDialog(self)
         dlg.licenses_requested.connect(self._open_licenses)
         self._present("about_dialog", dlg)
+
+    # ---- new-version check ---------------------------------------------------------------------
+    def check_for_updates(self, manual: bool = False) -> None:
+        """Ask GitHub for the latest release in the background. Manual always answers; the automatic one
+        (start-up, at most once a day, can be turned off in Preferences) only speaks about a new version."""
+        current = update.parse_version(__version__) or (0, 0, 0)
+        skipped = update.parse_version(prefs.get("update_skipped", ""))
+
+        def done(result) -> None:
+            check, notice = result
+            if check.kind != "failed":
+                prefs.set("update_last_check", int(time.time()))      # a failed check is retried next start
+            if notice.kind != "nothing":
+                self._show_update(notice, current)
+
+        workers.run_in_background(lambda progress, cancel: update.run(current, skipped, manual),
+                                  on_done=done, pool=workers.IO_POOL, owner=self)
+
+    def start_auto_update_check(self) -> None:
+        """Called once by the app at start-up (never from the constructor: tests must not reach the network)."""
+        last = prefs.get("update_last_check", "")
+        if prefs.get_bool("update_auto", True) and update.due(int(last) if last.isdigit() else None, time.time()):
+            self.check_for_updates(manual=False)
+
+    def _show_update(self, notice, current) -> None:
+        dlg = UpdateDialog(notice, current, self)
+        dlg.skipped.connect(lambda v: prefs.set("update_skipped", v))
+        self._present("update_dialog", dlg)
 
     def _open_help(self) -> None:
         self._present("help_dialog", HelpDialog(self.shortcuts, self))

@@ -67,6 +67,15 @@ then publish it. A release contains only the app: the neural pack is built separ
 `.github/workflows/neural-pack.yml` (run by hand when torch changes) and published as its own release. The release workflow can also be run by hand (*Actions → Release → Run workflow*) to only build the artifacts.
 The Windows build has never run on a real Windows machine, so expect the first run to need fixes.
 
+## Updates
+
+On start-up (at most once every 24 h) the app asks GitHub for the latest **published** release and, if it is newer than the
+running version, opens a small window with *Download* (opens the release page in your browser), *Not now* and *Skip this
+version*. It never downloads or installs anything by itself, and nothing of yours is sent: it is an anonymous GET with only
+the app name and version as User-Agent. *Help → Check for updates…* checks right away and always answers. To turn the
+automatic check off: *Preferences → Notify about new versions on start-up*. Drafts do not count: the notice appears only
+after you publish the release.
+
 ## Licences
 
 Palimpsest's own code is distributed under the [Apache-2.0](LICENSE) licence: you may use, modify and redistribute it,

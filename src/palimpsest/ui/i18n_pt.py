@@ -1,6 +1,20 @@
 """Portuguese (pt-BR) catalog. Keys are the English source strings used with `tr()`."""
 
 PT: "dict[str, str]" = {
+    "The app asks GitHub at most once a day. Nothing of yours is sent. In Help, \"Check for updates\" works even when this is off.": "O app consulta o GitHub no máximo uma vez por dia. Nada seu é enviado. Em Ajuda, \"Buscar atualizações\" funciona mesmo desligado.",
+    "Notify about new versions on start-up": "Avisar sobre versão nova ao abrir",
+    "OK": "OK",
+    "Check your internet connection and try again later.": "Confira a conexão com a internet e tente de novo mais tarde.",
+    "Could not check right now": "Não foi possível verificar agora",
+    "Version {v}.": "Versão {v}.",
+    "You are on the latest version": "Você já está na última versão",
+    "Download": "Baixar",
+    "Not now": "Agora não",
+    "Skip this version": "Pular esta versão",
+    "You have {current}; the new one is {new}.": "Você tem a {current}; a nova é a {new}.",
+    "There is a new version of Palimpsest": "Há uma versão nova do Palimpsest",
+    "Updates": "Atualizações",
+    "Check for updates…": "Buscar atualizações…",
     "This help": "Esta ajuda",
     "Help": "Ajuda",
     "Show or hide the thumbnails": "Mostrar ou ocultar as miniaturas",
