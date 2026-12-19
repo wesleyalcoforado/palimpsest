@@ -172,7 +172,7 @@ def test_download_through_the_catalog_still_checks_the_pinned_sha(tmp_path, serv
 def test_shipped_catalog_matches_the_bundled_manifest():
     import json
     from pathlib import Path
-    data = json.loads((Path(__file__).parents[2] / "weights.json").read_text())
+    data = json.loads((Path(__file__).parents[2] / "weights.json").read_text(encoding="utf-8"))
     assert data["schema"] == weights.CATALOG_SCHEMA
     assert set(data["files"]) == set(weights.Manager.default_manifest())
     assert all(v["url"] == "" or v["url"].startswith("https://") for v in data["files"].values())

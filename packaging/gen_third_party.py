@@ -35,7 +35,7 @@ def files_of(name: str) -> "list[tuple[str, str]]":
             continue
         p = Path(d.locate_file(f))
         if p.is_file():
-            out.append((f"{name}  ({'/'.join(parts[1:])})", p.read_text(errors="replace")))
+            out.append((f"{name}  ({'/'.join(parts[1:])})", p.read_text(encoding="utf-8", errors="replace")))
     return out
 
 
@@ -54,8 +54,8 @@ def main() -> None:
             chunks.append(f"--- {title}\n\n{text.strip()}\n")
     chunks.append(f"{bar}\nPySide6 / Qt\n{bar}\n\n{QT_NOTICE}\n")
     for name in ("LGPL-3.0.txt", "GPL-3.0.txt"):
-        chunks.append(f"--- {name}\n\n{(ROOT / 'packaging' / 'licenses' / name).read_text().strip()}\n")
-    (ROOT / "THIRD-PARTY-LICENSES.txt").write_text("\n".join(chunks))
+        chunks.append(f"--- {name}\n\n{(ROOT / 'packaging' / 'licenses' / name).read_text(encoding="utf-8").strip()}\n")
+    (ROOT / "THIRD-PARTY-LICENSES.txt").write_text("\n".join(chunks), encoding="utf-8")
     print("wrote THIRD-PARTY-LICENSES.txt")
 
 

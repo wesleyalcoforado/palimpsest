@@ -31,7 +31,7 @@ def main() -> None:
         sys.path.insert(0, a.pack)
     mods = stdlib_modules_loaded()
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(a.out).write_text("\n".join(mods) + "\n")
+    Path(a.out).write_text("\n".join(mods) + "\n", encoding="utf-8")
     print(f"{len(mods)} stdlib modules -> {a.out}")
 
 

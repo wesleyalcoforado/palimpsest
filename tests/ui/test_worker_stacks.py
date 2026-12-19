@@ -1,5 +1,6 @@
 """Linear algebra (OpenBLAS) on a worker thread needs far more stack than macOS gives a
 secondary thread by default (512 KB): the alignment step crashed the whole app with SIGBUS."""
+import os
 import subprocess
 import sys
 import textwrap
@@ -27,6 +28,8 @@ SCRIPT = textwrap.dedent("""
 
 def test_numerics_do_not_overflow_the_stack_of_worker_threads():
     r = subprocess.run([sys.executable, "-c", SCRIPT], capture_output=True, text=True, timeout=60,
-                       env={"QT_QPA_PLATFORM": "offscreen", "PATH": ""})
+                       env={"QT_QPA_PLATFORM": "offscreen", "PATH": "",
+                            # Windows Python cannot start without SYSTEMROOT (random numbers, DLL lookup)
+                            **({"SYSTEMROOT": os.environ["SYSTEMROOT"]} if "SYSTEMROOT" in os.environ else {})})
     assert r.returncode == 0, (r.returncode, r.stderr[-400:])
     assert r.stdout.strip() == "['pool', 'pool', 'thread']"

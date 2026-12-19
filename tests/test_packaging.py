@@ -24,9 +24,9 @@ def test_third_party_licences_cover_every_runtime_dependency():
     root = Path(__file__).parents[1]
     deps = [r for r in requires("palimpsest") if "extra ==" not in r]
     names = {re.split(r"[<>=!~\[ ]", d, maxsplit=1)[0].lower() for d in deps}
-    text = (root / "THIRD-PARTY-LICENSES.txt").read_text().lower()
+    text = (root / "THIRD-PARTY-LICENSES.txt").read_text(encoding="utf-8").lower()
     missing = [n for n in names if n not in {"pyside6-essentials"} and n not in text]
     assert not missing, missing
     assert "gnu lesser general public license" in text           # Qt
-    spec = (root / "packaging" / "palimpsest.spec").read_text()
+    spec = (root / "packaging" / "palimpsest.spec").read_text(encoding="utf-8")
     assert all(f in spec for f in ("LICENSE", "NOTICE", "THIRD-PARTY-LICENSES.txt"))

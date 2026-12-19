@@ -73,7 +73,7 @@ class Manager:
 
     @staticmethod
     def default_manifest() -> dict:
-        text = resources.files("palimpsest.core.neural").joinpath("weights_manifest.json").read_text()
+        text = resources.files("palimpsest.core.neural").joinpath("weights_manifest.json").read_text(encoding="utf-8")
         return json.loads(text)
 
     # --- licence acknowledgement -------------------------------------------------
@@ -86,7 +86,7 @@ class Manager:
 
     def acknowledge(self) -> None:
         self.dir.mkdir(parents=True, exist_ok=True)
-        self._ack_file.write_text(json.dumps({"licence": "CC BY-NC 4.0", "at": time.time()}))
+        self._ack_file.write_text(json.dumps({"licence": "CC BY-NC 4.0", "at": time.time()}), encoding="utf-8")
 
     # --- files ------------------------------------------------------------------
     def path(self, name: str) -> Path:
@@ -138,10 +138,10 @@ class Manager:
                 text = resp.read().decode("utf-8")
             catalog = self._parse_catalog(text)
             self.dir.mkdir(parents=True, exist_ok=True)
-            self._catalog_cache.write_text(text)
+            self._catalog_cache.write_text(text, encoding="utf-8")
         except Exception as e:
             try:
-                catalog = self._parse_catalog(self._catalog_cache.read_text())
+                catalog = self._parse_catalog(self._catalog_cache.read_text(encoding="utf-8"))
             except Exception:
                 raise CatalogUnavailable(
                     "cannot fetch the download list; check your connection or import the file") from e

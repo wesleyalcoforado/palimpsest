@@ -23,4 +23,4 @@ jobs:
       # Python 3.10 comes from requires-python. The neural group (torch) is needed: the worker tests run a tiny real model.
       - run: uv sync --group neural
 
-      - run: uv run pytest -q
+      - run: uv run pytest -q -m "not perf"   # timing budgets are meaningless on shared runners

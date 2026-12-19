@@ -58,7 +58,7 @@ def test_every_icon_used_in_the_ui_exists():
     root = Path(icons.__file__).parent
     names = set()
     for f in root.glob("*.py"):
-        names |= set(re.findall(r'icons?\.icon\("([a-z0-9-]+)"|\bico\("([a-z0-9-]+)"', f.read_text()) and
-                     [a or b for a, b in re.findall(r'icons?\.icon\("([a-z0-9-]+)"|\bico\("([a-z0-9-]+)"', f.read_text())])
+        names |= set(re.findall(r'icons?\.icon\("([a-z0-9-]+)"|\bico\("([a-z0-9-]+)"', f.read_text(encoding="utf-8")) and
+                     [a or b for a, b in re.findall(r'icons?\.icon\("([a-z0-9-]+)"|\bico\("([a-z0-9-]+)"', f.read_text(encoding="utf-8"))])
     for n in names:
         assert (root / "assets" / "icons" / f"{n}.svg").exists(), n

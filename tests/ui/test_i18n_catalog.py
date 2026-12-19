@@ -13,7 +13,7 @@ UI = Path(i18n.__file__).parent
 def _tr_literals():
     out = {}
     for f in UI.glob("*.py"):
-        for node in ast.walk(ast.parse(f.read_text())):
+        for node in ast.walk(ast.parse(f.read_text(encoding="utf-8"))):
             if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "tr"
                     and node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str)):
                 out.setdefault(node.args[0].value, f.name)

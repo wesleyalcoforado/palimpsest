@@ -17,7 +17,7 @@ def _pixmap(name: str, color: str, size: int) -> QPixmap:
     f = ASSETS / f"{name}.svg"
     if not f.is_file():
         raise FileNotFoundError(f"icon {name!r} not found in {ASSETS}")
-    svg = re.sub(r"currentColor", color, f.read_text())
+    svg = re.sub(r"currentColor", color, f.read_text(encoding="utf-8"))
     renderer = QSvgRenderer(QByteArray(svg.encode()))
     img = QImage(size, size, QImage.Format_ARGB32_Premultiplied)
     img.fill(Qt.transparent)
