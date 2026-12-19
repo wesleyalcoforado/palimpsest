@@ -4,8 +4,15 @@ import time
 import numpy as np
 import pytest
 
+from importlib.util import find_spec
+
 from palimpsest.core import neural
 from palimpsest.core.recipe import Recipe, Step
+
+
+# The worker really runs a (tiny) model, so these need torch: `uv sync --group neural`.
+pytestmark = pytest.mark.skipif(any(find_spec(m) is None for m in ("torch", "einops", "vit_pytorch")),
+                                reason="needs the neural group: uv sync --group neural")
 
 
 @pytest.fixture(autouse=True)

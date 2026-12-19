@@ -1,8 +1,13 @@
+from importlib.util import find_spec
+
 import numpy as np
+import pytest
 
 from palimpsest import selftest
 
 
+@pytest.mark.skipif(any(find_spec(m) is None for m in ("torch", "einops", "vit_pytorch")),
+                    reason="needs the neural group: uv sync --group neural")
 def test_selftest_runs_the_neural_worker_with_the_tiny_model(tmp_cache, capsys):
     assert selftest.run(pack_dir=None) == 0
     assert "neural ok" in capsys.readouterr().out

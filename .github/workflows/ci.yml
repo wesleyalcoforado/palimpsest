@@ -20,7 +20,7 @@ jobs:
 
       - uses: astral-sh/setup-uv@v5
 
-      # Python 3.10 comes from requires-python; the neural group (torch) is not needed: the tests use a tiny model.
-      - run: uv sync
+      # Python 3.10 comes from requires-python. The neural group (torch) is needed: the worker tests run a tiny real model.
+      - run: uv sync --group neural
 
       - run: uv run pytest -q

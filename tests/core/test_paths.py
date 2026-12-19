@@ -15,6 +15,7 @@ def test_core_does_not_import_qt():
     code = (
         "import pkgutil, importlib, sys, palimpsest.core as c\n"
         "for m in pkgutil.walk_packages(c.__path__, 'palimpsest.core.'):\n"
+        "    if 'third_party' in m.name: continue   # vendored model code imports torch (neural group only)\n"
         "    importlib.import_module(m.name)\n"
         "assert 'PySide6' not in sys.modules, 'core imported Qt'\n"
     )
