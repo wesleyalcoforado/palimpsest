@@ -336,3 +336,15 @@ def test_preferences_has_the_update_switch(qtbot, win):
     assert prefs.get_bool("update_auto", True) is False
     box.setChecked(True)
     assert prefs.get_bool("update_auto", False) is True
+
+
+def test_store_build_has_no_update_check(qtbot, fake_session, monkeypatch):
+    from palimpsest.ui import main_window
+    monkeypatch.setattr(main_window.paths, "is_store_build", lambda: True)
+    w = MainWindow(fake_session)
+    qtbot.addWidget(w)
+    calls = []
+    monkeypatch.setattr(w, "check_for_updates", lambda manual=False: calls.append(manual))
+    w.start_auto_update_check()
+    assert calls == []
+    assert "Check for updates…" not in _entries(_menu(w, "Help"))

@@ -1,0 +1,50 @@
+name: Microsoft Store package
+
+# Builds the Windows app with the neural pack INSIDE it and wraps it as an MSIX for the Microsoft Store.
+# Run it by hand; download the artifact and upload Palimpsest.msix in Partner Center, which signs it.
+# The three identity values come from Partner Center > Product management > Product identity.
+on:
+  workflow_dispatch:
+    inputs:
+      identity:
+        description: "Package/Identity/Name"
+        required: true
+      publisher:
+        description: "Package/Identity/Publisher (CN=...)"
+        required: true
+      publisher_display:
+        description: "Package/Properties/PublisherDisplayName"
+        required: true
+
+jobs:
+  msix:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --group neural
+
+      - uses: actions/cache@v4
+        with:
+          path: build/neural_pack
+          key: neural-pack-${{ runner.os }}-${{ hashFiles('packaging/build_macos.sh', 'packaging/build_windows.ps1') }}
+
+      - name: Build the app
+        shell: pwsh
+        env:
+          SKIP_PACK_ZIP: "1"
+        run: packaging/build_windows.ps1
+
+      - name: Build the MSIX
+        shell: pwsh
+        env:
+          MSIX_IDENTITY: ${{ inputs.identity }}
+          MSIX_PUBLISHER: ${{ inputs.publisher }}
+          MSIX_PUBLISHER_DISPLAY: ${{ inputs.publisher_display }}
+        run: packaging/build_msix.ps1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: palimpsest-msix
+          path: dist/Palimpsest.msix
+          if-no-files-found: error

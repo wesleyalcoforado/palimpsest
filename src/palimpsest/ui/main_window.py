@@ -8,7 +8,7 @@ from PySide6.QtWidgets import QFileDialog, QMainWindow, QStackedWidget
 import time
 
 from palimpsest import __version__
-from palimpsest.core import update
+from palimpsest.core import paths, update
 
 from . import i18n, prefs, recent, workers
 from .i18n import tr, tr_error
@@ -123,7 +123,8 @@ class MainWindow(QMainWindow):
         help_menu.addAction(act(tr("Neural weights…"), self.open_weights))
         self.update_action = act(tr("Check for updates…"), lambda: self.check_for_updates(manual=True))
         self.update_action.setMenuRole(QAction.NoRole)
-        help_menu.addAction(self.update_action)
+        if not paths.is_store_build():          # the Microsoft Store updates its own package
+            help_menu.addAction(self.update_action)
         self.licenses_action = act(tr("Licenses and credits…"), self._open_licenses)
         self.licenses_action.setMenuRole(QAction.NoRole)
         help_menu.addAction(self.licenses_action)
@@ -294,6 +295,8 @@ class MainWindow(QMainWindow):
 
     def start_auto_update_check(self) -> None:
         """Called once by the app at start-up (never from the constructor: tests must not reach the network)."""
+        if paths.is_store_build():
+            return
         last = prefs.get("update_last_check", "")
         if prefs.get_bool("update_auto", True) and update.due(int(last) if last.isdigit() else None, time.time()):
             self.check_for_updates(manual=False)

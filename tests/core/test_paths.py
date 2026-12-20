@@ -28,3 +28,36 @@ def test_neural_pack_dir_can_be_overridden_by_environment(monkeypatch, tmp_path)
     assert paths.neural_pack_dir().name == "neural_pack"
     monkeypatch.setenv("PALIMPSEST_PACK_DIR", str(tmp_path / "elsewhere"))
     assert paths.neural_pack_dir() == tmp_path / "elsewhere"
+
+
+def _frozen(monkeypatch, app_dir):
+    monkeypatch.setattr(sys, "frozen", True, raising=False)
+    monkeypatch.setattr(sys, "executable", str(app_dir / "Palimpsest.exe"))
+    monkeypatch.delenv("PALIMPSEST_PACK_DIR", raising=False)
+
+
+def test_source_run_is_not_a_store_build_and_has_no_bundled_pack():
+    assert paths.is_store_build() is False
+    assert paths.bundled_pack_dir() is None
+
+
+def test_a_pack_bundled_with_the_app_wins_over_the_downloaded_one(monkeypatch, tmp_path):
+    (tmp_path / "neural_pack" / "torch").mkdir(parents=True)
+    (tmp_path / "neural_pack" / "torch" / "__init__.py").write_text("")
+    _frozen(monkeypatch, tmp_path)
+    assert paths.bundled_pack_dir() == tmp_path / "neural_pack"
+    assert paths.neural_pack_dir() == tmp_path / "neural_pack"
+
+
+def test_an_incomplete_bundled_pack_is_ignored(monkeypatch, tmp_path):
+    (tmp_path / "neural_pack").mkdir()
+    _frozen(monkeypatch, tmp_path)
+    assert paths.bundled_pack_dir() is None
+    assert paths.neural_pack_dir().parent != tmp_path
+
+
+def test_store_marker_next_to_the_executable(monkeypatch, tmp_path):
+    _frozen(monkeypatch, tmp_path)
+    assert paths.is_store_build() is False
+    (tmp_path / "STORE_BUILD").write_text("")
+    assert paths.is_store_build() is True

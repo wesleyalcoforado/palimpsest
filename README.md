@@ -67,6 +67,13 @@ then publish it. A release contains only the app: the neural pack is built separ
 `.github/workflows/neural-pack.yml` (run by hand when torch changes) and published as its own release. The release workflow can also be run by hand (*Actions → Release → Run workflow*) to only build the artifacts.
 The Windows build has never run on a real Windows machine, so expect the first run to need fixes.
 
+## Microsoft Store package
+
+`.github/workflows/msix.yml` (run by hand) builds `Palimpsest.msix` for Partner Center, which signs it. It takes
+the three identity values Partner Center shows for the reserved app name (*Product identity*). Unlike the
+GitHub zip, this package carries the neural pack inside it (the Store should not download executable code
+after install), and it never checks GitHub for new versions: the Store updates it.
+
 ## Updates
 
 On start-up (at most once every 24 h) the app asks GitHub for the latest **published** release and, if it is newer than the
